@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Um Amor Que Transcende</title>
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: url("imagens/eren-mikasa-bg.jpg") no-repeat center center fixed;
+    background-size: cover;
+    color: white;
+    text-align: center;
+    position: relative;
+    overflow-x: hidden;
+}
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    z-index: -1;
+}
+.home {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 20px;
+    position: relative;
+    z-index: 1;
+}
+.home h1 { font-size: 26px; margin-bottom: 10px; }
+.home p { color: #ddd; margin-bottom: 30px; }
+.btn {
+    background: #ff4d6d;
+    border: none;
+    padding: 14px 28px;
+    font-size: 16px;
+    color: white;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 0 20px rgba(255,77,109,0.7);
+}
+.btn:hover { background: #ff1f4b; transform: scale(1.08); }
+.gallery { display: none; padding: 20px; position: relative; z-index: 1; }
+.card {
+    max-width: 480px;
+    margin: 30px auto;
+    background: rgba(28,28,28,0.9);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 0 30px rgba(255,255,255,0.1);
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 1s ease;
+}
+.card.show { opacity: 1; transform: translateY(0); }
+.card img { width: 100%; aspect-ratio: 1/1; object-fit: cover; }
+.frase { padding: 18px; font-size: 15px; font-style: italic; color: #f0f0f0; line-height: 1.5; }
+.final-text {
+    max-width: 500px;
+    margin: 50px auto;
+    padding: 25px;
+    font-size: 16px;
+    line-height: 1.7;
+    background: rgba(0,0,0,0.85);
+    border-radius: 20px;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 1s ease;
+}
+.final-text.show { opacity: 1; transform: translateY(0); }
+#amorInput {
+    display: none;
+    margin-top: 20px;
+    padding: 12px 18px;
+    font-size: 16px;
+    border-radius: 25px;
+    border: none;
+    outline: none;
+    width: 80%;
+    max-width: 400px;
+    background: rgba(255,255,255,0.1);
+    color: white;
+    text-align: center;
+    box-shadow: 0 0 15px rgba(255,77,109,0.5);
+}
+#amorInput::placeholder { color: rgba(255,255,255,0.7); }
+#amorInput.show { display: block; }
+
+#enviarAmor {
+    display: none;
+    margin-top: 15px;
+    padding: 12px 25px;
+    font-size: 16px;
+    color: white;
+    background: #ff4d6d;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(255,77,109,0.5);
+    transition: 0.3s;
+}
+#enviarAmor:hover { background: #ff1f4b; transform: scale(1.05); }
+
+#pedidoCasamento {
+    max-width: 500px;
+    margin: 50px auto;
+    padding: 25px;
+    font-size: 18px;
+    line-height: 1.7;
+    background: rgba(255,20,147,0.9);
+    border-radius: 25px;
+    color: white;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: all 1s ease;
+}
+#pedidoCasamento.show { opacity: 1; transform: scale(1); }
+
+#casamentoOpcoes {
+    display: none;
+    margin-top: 15px;
+}
+#casamentoOpcoes button {
+    margin: 10px;
+    padding: 12px 25px;
+    font-size: 16px;
+    color: white;
+    background: #ff4d6d;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(255,77,109,0.5);
+    transition: 0.3s;
+}
+#casamentoOpcoes button:hover { background: #ff1f4b; transform: scale(1.05); }
+
+#resultadoFinal {
+    max-width: 500px;
+    margin: 30px auto;
+    padding: 25px;
+    font-size: 20px;
+    line-height: 1.7;
+    background: rgba(0,0,0,0.85);
+    border-radius: 25px;
+    color: #fff;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: all 1s ease;
+}
+#resultadoFinal.show { opacity: 1; transform: scale(1); }
+
+.particle { position: absolute; width: 4px; height: 4px; background: rgba(255,255,255,0.8); border-radius: 50%; pointer-events: none; animation: float 15s linear infinite; }
+@keyframes float { 0% { transform: translateY(0) translateX(0) scale(1); opacity: 0.5;} 50% { transform: translateY(-200px) translateX(50px) scale(1.2); opacity: 1;} 100% { transform: translateY(-400px) translateX(-30px) scale(0.8); opacity: 0;} }
+.wormhole-particle { position: absolute; width: 3px; height: 3px; background: #ff4d6d; border-radius: 50%; pointer-events: none; opacity: 0; animation: wormhole 0.6s linear forwards; box-shadow: 0 0 10px #ff4d6d, 0 0 20px #ff1f4b; }
+@keyframes wormhole { 0% { transform: scale(0) translate(0,0); opacity:1;} 100% { transform: scale(4) translate(var(--x), var(--y)); opacity:0;} }
+</style>
+</head>
+<body>
+<div id="particles"></div>
+
+<div class="home" id="home">
+    <h1>❤️ Um Amor Que Transcende</h1>
+    <p>Clique abaixo para descobrir algo especial...</p>
+    <button class="btn" onclick="mostrarGaleria()">Ver Nosso Amor</button>
+</div>
+
+<div class="gallery" id="galeria">
+    <div class="card"><img src="imagens/meliodas.jpg" alt="Meliodas e Elizabeth"><div class="frase">“Mesmo que você morra... eu sempre vou te encontrar de novo. Em qualquer vida, em qualquer mundo... eu sempre escolherei você.”</div></div>
+    <div class="card"><img src="imagens/eren.jpg" alt="Eren e Mikasa"><div class="frase">“Desde aquele dia... você sempre esteve ao meu lado. Se eu tivesse que viver tudo outra vez, eu ainda escolheria você.”</div></div>
+    <div class="card"><img src="imagens/naruto.jpg" alt="Naruto e Hinata"><div class="frase">“Eu sempre estive observando você... E hoje eu sei que é ao seu lado que eu quero envelhecer.”</div></div>
+    <div class="card"><img src="imagens/inuyasha.jpg" alt="Inuyasha e Kagome"><div class="frase">“Não importa o tempo, o mundo ou a distância... Eu atravessaria eras apenas para voltar até você.”</div></div>
+    <div class="card"><img src="imagens/edward.jpg" alt="Edward e Winry"><div class="frase">“Eu não preciso de alquimia para saber... Que a única troca justa é minha vida inteira ao seu lado.”</div></div>
+    <div class="card"><img src="imagens/zerotwo.jpg" alt="Hiro e Zero Two"><div class="frase">“Eu encontrei você, meu Darling. E mesmo que o universo tente nos separar, eu queimaria como uma estrela só para renascer nos seus braços.”</div></div>
+
+    <div class="final-text" id="finalText">Isabela,<br><br>Todos esses amores enfrentaram o impossível... Mas no fim, todos tinham algo em comum: escolheram amar, mesmo quando era difícil.<br><br>Eu te amo, Isabela. ❤️</div>
+
+    <input type="text" id="amorInput" placeholder="Escreva que me ama ❤️">
+    <button id="enviarAmor" onclick="pedidoCasamentoShow()">Enviar</button>
+
+    <div id="pedidoCasamento">💍 Isabela, quer se casar comigo? 💖</div>
+    <div id="casamentoOpcoes">
+        <button onclick="respostaCasamento(true)">Sim</button>
+        <button onclick="respostaCasamento(false)">Não</button>
+    </div>
+
+    <div id="resultadoFinal"></div>
+</div>
+
+<script>
+// Partículas flutuantes
+const particleContainer = document.getElementById("particles");
+for(let i=0;i<50;i++){
+    const p = document.createElement("div");
+    p.classList.add("particle");
+    p.style.left = Math.random()*100+"vw";
+    p.style.top = Math.random()*100+"vh";
+    p.style.width = 2+Math.random()*4+"px";
+    p.style.height = 2+Math.random()*4+"px";
+    p.style.animationDuration = 10+Math.random()*10+"s";
+    p.style.opacity = Math.random();
+    particleContainer.appendChild(p);
+}
+
+function mostrarGaleria(){
+    for(let i=0;i<50;i++){
+        const wp = document.createElement("div");
+        wp.classList.add("wormhole-particle");
+        wp.style.setProperty('--x', (Math.random()*400-200)+'px');
+        wp.style.setProperty('--y', (Math.random()*400-200)+'px');
+        document.body.appendChild(wp);
+        setTimeout(()=>wp.remove(),600);
+    }
+
+    document.getElementById("home").style.display="none";
+    const galeria = document.getElementById("galeria");
+    galeria.style.display="block";
+    window.scrollTo(0,0);
+
+    const audio = document.createElement("iframe");
+    audio.src="https://www.youtube.com/embed/_KevBe8M2fE?autoplay=1&loop=1&playlist=_KevBe8M2fE&mute=1";
+    audio.width="0"; audio.height="0"; audio.frameBorder="0"; audio.allow="autoplay; encrypted-media";
+    document.body.appendChild(audio);
+
+    const cards = document.querySelectorAll(".card");
+    cards.forEach((card,i)=>{
+        setTimeout(()=>card.classList.add("show"), i*700);
+    });
+
+    setTimeout(()=>{
+        document.getElementById("finalText").classList.add("show");
+        setTimeout(()=>{
+            document.getElementById("amorInput").classList.add("show");
+            document.getElementById("enviarAmor").style.display="inline-block";
+        },1000);
+    }, cards.length*700 + 500);
+}
+
+function pedidoCasamentoShow(){
+    const input = document.getElementById("amorInput");
+    if(input.value.trim() !== ""){
+        document.getElementById("pedidoCasamento").classList.add("show");
+        document.getElementById("casamentoOpcoes").style.display="block";
+        input.disabled = true;
+        document.getElementById("enviarAmor").disabled = true;
+    } else {
+        alert("Escreva que me ama antes de enviar! ❤️");
+    }
+}
+
+function respostaCasamento(escolha){
+    const resultado = document.getElementById("resultadoFinal");
+    if(escolha){
+        resultado.textContent = "❤️ Eu te amo, Isabela! Vamos ficar juntos para sempre! ❤️";
+    } else {
+        resultado.textContent = "😅 Que isso, Betinha...";
+    }
+    resultado.classList.add("show");
+    document.getElementById("casamentoOpcoes").style.display="none";
+}
+</script>
+</body>
+</html>
